@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abhigna’s Half Saree Ceremony | 17 January 2027</title>
+<meta name="claude:search" content="A digital invitation for a Half Saree (Langa Voni) ceremony. Guests can see the date and venue, watch a countdown, browse photos and reply on WhatsApp. It uses South Indian temple styling in purple, magenta and gold.">
+<meta name="description" content="Join us for Abhigna’s Half Saree Ceremony on Sunday, 17 January 2027 at PHR Convention Center.">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:wght@600&family=Outfit:wght@300;400;600&family=Noto+Serif+Telugu:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--paper:#fff8ea;--ink:#3b0a4f;--soft:#a3125f;--card:#fffdf7;--gold:#d4a537;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1d0a27;--ink:#fbeed3;--soft:#f39ac2;--card:#2c1238;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1d0a27;--ink:#fbeed3;--soft:#f39ac2;--card:#2c1238;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 48px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Outfit,sans-serif;font-weight:300;overflow-x:hidden}
+.head{font-family:'Cormorant Garamond',serif;font-weight:600}.name{font-family:Italiana,serif;letter-spacing:.03em}.te{font-family:'Noto Serif Telugu',serif}
+.silk{color:#fff8ea;background:radial-gradient(circle at 15% 10%,#9c1a6b,transparent 55%),radial-gradient(circle at 90% 85%,#5d1884,transparent 55%),#24062f}
+.zari{height:2px;background:linear-gradient(90deg,transparent,#d4a537,transparent)}
+.shine{background:linear-gradient(100deg,#c99428 30%,#fff1b8 48%,#c99428 66%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;padding:0 .2em}
+.arch{border:1px solid var(--gold);border-radius:999px 999px 24px 24px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.card{background:var(--card);border:1px solid rgba(212,165,55,.45);border-radius:28px;box-shadow:0 24px 60px -32px rgba(90,15,90,.45)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;background:#ebc86b;color:#2c0838;font-weight:600;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e85a9b;outline-offset:2px}
+.petal{position:fixed;top:-20px;width:11px;height:15px;border-radius:80% 0;pointer-events:none;z-index:20;animation:fall linear infinite}
+.door{position:fixed;top:0;bottom:0;width:50%;z-index:50;transition:transform 1.3s ease-in-out}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(420deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.petal{display:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>window.react=React</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.383.0/dist/umd/lucide-react.min.js"></script>
+<script>
+// ===== EDIT YOUR DETAILS HERE =====
+const C={
+ name:'Abhigna', hosts:'Arram Prabhakar & Bagyamma', family:'Arram Family',
+ when:'2027-01-17T13:00:00+05:30', date:'Sunday, 17 January 2027', time:'1:00 PM',
+ venue:'PHR Convention Center', address:'Bardipur Village, Shivar, Dharmaram (B), Telangana 503230',
+ map:'https://maps.app.goo.gl/7Yu9tqesUMgEDHnYA', phone:'919246812112',
+ heroPhoto:'',          // e.g. 'photos/hero.jpg'
+ photos:[               // put each photo's path in src
+  {src:'',title:'Portrait'},{src:'',title:'Saree photoshoot'},
+  {src:'',title:'Childhood memories'},{src:'',title:'Our family'}],
+ sheetUrl:'',           // Google Apps Script web app URL
+ showMap:false,         // set true on your own hosting
+ musicFile:'',          // e.g. 'music.mp3'; empty plays the built-in melody
+ siteUrl:''             // your public link, used when sharing
+};
+// ==================================
+const {useState,useEffect,useRef}=React, html=htm.bind(React.createElement);
+const Icon=({n})=>{const I=window.LucideReact&&LucideReact[n];return I?html`<${I} size=${18} aria-hidden="true"/>`:null};
+const wa=t=>`https://wa.me/${C.phone}?text=${encodeURIComponent(t)}`;
+
+function useMusic(){
+ const ref=useRef(null),[on,setOn]=useState(false);
+ const start=()=>{
+  if(!ref.current){
+   if(C.musicFile){const a=new Audio(C.musicFile);a.loop=true;ref.current={play:()=>a.play(),stop:()=>a.pause()}}
+   else{
+    const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+    const x=new A();let i=0;
+    const note=(f,v,d)=>{const o=x.createOscillator(),g=x.createGain(),t=x.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(x.destination);o.start(t);o.stop(t+d)};
+    const tune=[0,2,4,7,9,7,4,2,4,7,9,12,9,7,4,2]; // raga Mohanam
+    setInterval(()=>{if(x.state!=='running')return;note(261.6*2**(tune[i%16]/12),.09,1.6);if(i%4===0){note(130.8,.06,3);note(196,.04,3)}i++},650);
+    ref.current={play:()=>x.resume(),stop:()=>x.suspend()};
+   }
+  }
+  ref.current.play();setOn(true);
+ };
+ return [on,()=>on?(ref.current.stop(),setOn(false)):start(),start];
+}
+
+const Girl=()=>html`<svg viewBox="0 0 200 270" className="w-full h-full" role="img" aria-label="Illustration of a girl in a half saree" style=${{background:'radial-gradient(circle at 50% 35%,#ffe7b0,#f7c6d9 70%)'}}>
+<circle cx="100" cy="88" r="62" fill="none" stroke="#d4a537" strokeWidth="7" strokeDasharray="2 8"/>
+<path d="M66 90Q62 40 100 40T134 90L130 130H70Z" fill="#23101c"/>
+<path d="M90 108h20v24H90z" fill="#d99a6c"/><ellipse cx="100" cy="86" rx="25" ry="31" fill="#e6ad7e"/>
+<path d="M75 84Q76 52 100 54Q124 52 125 84Q114 66 100 61Q86 66 75 84Z" fill="#23101c"/>
+<path d="M85 85q6-4 11 0M104 85q6-4 11 0M92 102q8 6 16 0" fill="none" stroke="#5a1f2c" strokeWidth="2" strokeLinecap="round"/>
+<circle cx="100" cy="74" r="2.5" fill="#a3125f"/><path d="M100 54v11" stroke="#d4a537" strokeWidth="2"/>
+<g fill="#d4a537"><circle cx="74" cy="97" r="5"/><circle cx="126" cy="97" r="5"/></g>
+<path d="M76 128Q100 118 124 128L120 172H80Z" fill="#5b1478"/>
+<path d="M82 170H118L178 270H22Z" fill="#a3125f"/><path d="M34 250H166M28 260H172" stroke="#d4a537" strokeWidth="5"/>
+<path d="M118 124L134 138L98 182L66 232L58 205L80 168Z" fill="#f08a3c" stroke="#d4a537" strokeWidth="4"/>
+<path d="M78 130Q58 160 82 185M122 134Q146 165 118 187" fill="none" stroke="#e6ad7e" strokeWidth="10" strokeLinecap="round"/>
+<path d="M76 180l10 8M116 190l10-8M88 126q12 22 24 0" fill="none" stroke="#d4a537" strokeWidth="4"/>
+<path d="M69 82Q58 125 70 165" fill="none" stroke="#fff" strokeWidth="7" strokeDasharray="1 8" strokeLinecap="round"/></svg>`;
+
+const Toran=()=>html`<div aria-hidden="true" className="absolute inset-x-0 top-0 flex justify-between overflow-hidden border-t-4 border-amber-500">
+${Array.from({length:30},(_,i)=>html`<div key=${i} className="flex flex-col items-center shrink-0" style=${{width:28}}>
+<span style=${{width:14,height:i%2?18:28,background:'linear-gradient(90deg,#2f7d32,#77b23f)',borderRadius:'0 0 100% 100%'}}></span>
+<span style=${{marginTop:-5,width:11,height:11,borderRadius:9,background:i%2?'#fff':'#f4a21f'}}></span></div>`)}</div>`;
+
+const Section=({id,title,dark,children})=>html`<${React.Fragment}><div className="zari"></div>
+<section id=${id} className=${'px-5 py-20 text-center '+(dark?'silk':'')}>
+<h2 className=${'head text-3xl sm:text-4xl mb-8 '+(dark?'shine':'')}>${title}</h2>${children}</section><//>`;
+
+function Countdown(){
+ const [now,set]=useState(Date.now());
+ useEffect(()=>{const t=setInterval(()=>set(Date.now()),1000);return()=>clearInterval(t)},[]);
+ const s=Math.max(0,Math.floor((new Date(C.when)-now)/1000));
+ if(!s)return html`<p className="head text-2xl shine">The celebration has begun</p>`;
+ return html`<div className="grid grid-cols-4 gap-2 sm:gap-5 max-w-xl mx-auto">${[['Days',s/86400],['Hours',s/3600%24],['Minutes',s/60%60],['Seconds',s%60]].map(([l,v])=>html`
+ <div key=${l} className="arch pt-7 pb-3 bg-black/30"><div className="head text-3xl sm:text-5xl text-amber-300 tabular-nums">${Math.floor(v)}</div><div className="text-xs sm:text-sm">${l}</div></div>`)}</div>`;
+}
+
+function Gallery(){
+ const [open,set]=useState(null),n=C.photos.length;
+ useEffect(()=>{if(open===null)return;const k=e=>{if(e.key==='Escape')set(null);if(e.key==='ArrowRight')set((open+1)%n);if(e.key==='ArrowLeft')set((open+n-1)%n)};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[open]);
+ const pic=(p,big)=>p.src?html`<img src=${p.src} alt=${p.title} loading="lazy" className=${'w-full h-full '+(big?'object-contain':'object-cover')}/>`
+  :html`<div className="silk w-full h-full flex flex-col items-center justify-center gap-2 p-3"><span className="text-5xl" aria-hidden="true">🪷</span><span className="head">${p.title}</span><span className="text-xs">Photo coming soon</span></div>`;
+ return html`<div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">${C.photos.map((p,i)=>html`
+ <button key=${i} onClick=${()=>set(i)} aria-label=${'View '+p.title} className="arch aspect-[3/4] group"><div className="w-full h-full transition-transform duration-500 group-hover:scale-110">${pic(p)}</div></button>`)}</div>
+ ${open!==null&&html`<div role="dialog" aria-modal="true" aria-label=${C.photos[open].title} className="fixed inset-0 z-40 bg-black/90 flex flex-col items-center justify-center gap-4 p-4 text-white">
+ <div className="w-full max-w-md h-[65%]">${pic(C.photos[open],true)}</div>
+ <div className="flex gap-3"><button className="btn" onClick=${()=>set((open+n-1)%n)}>Previous</button><button autoFocus className="btn" onClick=${()=>set(null)}>Close</button><button className="btn" onClick=${()=>set((open+1)%n)}>Next</button></div></div>`}`;
+}
+
+function Rsvp(){
+ const [f,set]=useState({name:'',guests:'1',attending:'Yes',message:''}),[note,say]=useState(''),[busy,setBusy]=useState(false);
+ const field=(k)=>({value:f[k],onChange:e=>{set({...f,[k]:e.target.value});say('')},className:'w-full mt-1 p-3 rounded-lg border border-amber-500 bg-transparent'});
+ const text=`RSVP for ${C.name}’s Half Saree Ceremony\nName: ${f.name}\nAttending: ${f.attending}\nGuests: ${f.attending==='Yes'?f.guests:0}\n${f.message}`;
+ const save=async()=>{
+  if(!f.name.trim())return say('Please enter your name.');
+  setBusy(true);
+  try{const r=await fetch(C.sheetUrl,{method:'POST',body:new URLSearchParams({...f,guests:f.attending==='Yes'?f.guests:0})});if(!r.ok)throw 0;say('Thank you. Your reply has been saved.')}
+  catch(e){say('Your reply could not be saved. Please call 92468 12112.')}
+  setBusy(false);
+ };
+ return html`<div className="card max-w-md mx-auto p-6 rounded-xl text-left space-y-4">
+ <label className="block">Guest name<input ...${field('name')}/></label>
+ <label className="block">Number of guests<input type="number" min="1" max="20" ...${field('guests')}/></label>
+ <label className="block">Will you attend?<select ...${field('attending')}><option className="text-black">Yes</option><option className="text-black">No</option></select></label>
+ <label className="block">Message (optional)<textarea rows="3" ...${field('message')}></textarea></label>
+ ${C.sheetUrl?html`<button className="btn w-full" disabled=${busy} onClick=${save}>${busy?'Saving…':'Submit RSVP'}</button>`
+ :html`<a className="btn w-full" href=${wa(text)} target="_blank" rel="noopener" onClick=${e=>{if(!f.name.trim()){e.preventDefault();say('Please enter your name.')}else say('In WhatsApp, press Send to deliver your reply.')}}><${Icon} n="Send"/>Send RSVP on WhatsApp</a>`}
+ <p role="status" className="text-center text-sm">${note}</p></div>`;
+}
+
+function App(){
+ const [stage,setStage]=useState(0),[on,toggle,start]=useMusic();
+ const open=()=>{start();setStage(1);setTimeout(()=>setStage(2),1400)};
+ const share=async()=>{const d={title:document.title,text:`You are invited to ${C.name}’s Half Saree Ceremony on ${C.date}, ${C.time}, at ${C.venue}. ${C.map}`,url:C.siteUrl||location.href};
+  try{await navigator.share(d)}catch(e){if(e.name!=='AbortError')window.open('https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url),'_blank')}};
+ const directions=html`<a className="btn" href=${C.map} target="_blank" rel="noopener"><${Icon} n="MapPin"/>Get directions</a>`;
+ return html`<main>
+ ${stage<2&&[0,1].map(i=>html`<div key=${i} className="door silk" style=${{[i?'right':'left']:0,transform:stage?`translateX(${i?100:-100}%)`:'none',borderLeft:i?'3px solid #d4a537':0}}></div>`)}
+ ${stage===0&&html`<div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-5 text-center text-amber-100 p-6"><p className="te text-xl">లంగా ఓణీ వేడుక</p><p className="name text-7xl shine">${C.name}</p><button className="btn" onClick=${open}>Open invitation</button></div>`}
+ ${Array.from({length:14},(_,i)=>html`<span key=${i} aria-hidden="true" className="petal" style=${{left:(i*7.3)%100+'%',background:['#f27aa8','#f4a21f','#fff1f5'][i%3],animationDuration:9+i%6+'s',animationDelay:-i*1.7+'s'}}></span>`)}
+ <nav className="fixed left-1/2 -translate-x-1/2 z-30 flex gap-4 sm:gap-8 px-5 py-3 text-sm whitespace-nowrap rounded-full border border-amber-300/40 bg-black/70 backdrop-blur-md text-white" style=${{bottom:'calc(12px + env(safe-area-inset-bottom,0px))'}}>
+ ${[['home','Home'],['details','Details'],['gallery','Photos'],['venue','Venue'],['rsvp','RSVP']].map(([h,l])=>html`<a key=${h} href=${'#'+h}>${l}</a>`)}</nav>
+ <header id="home" className="silk relative min-h-screen px-5 pt-20 pb-14 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-24 text-center"><${Toran}/>
+ <div className="arch w-56 sm:w-64 md:w-96 aspect-[3/4] shrink-0">${C.heroPhoto?html`<img src=${C.heroPhoto} alt=${C.name} className="w-full h-full object-cover"/>`:html`<${Girl}/>`}</div>
+ <div className="flex flex-col items-center">
+ <p className="te text-amber-300 text-sm sm:text-base mb-4">శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు</p>
+ <p className="head text-lg">With the blessings of the Almighty and our elders</p>
+ <p className="mt-6">We joyfully invite you to celebrate</p><p className="head text-xl sm:text-2xl mt-1">The Half Saree Ceremony of</p>
+ <h1 className="name shine leading-tight my-2" style=${{fontSize:'clamp(4rem,19vw,8rem)'}}>${C.name}</h1>
+ <p className="max-w-sm">Your gracious presence will make this occasion even more special.</p>
+ <p className="head text-xl sm:text-2xl my-5 rounded-full border border-amber-300/50 bg-white/10 px-6 py-2">17 January 2027 | Sunday</p>
+ <a className="btn" href="#milestone">Explore invitation<${Icon} n="ChevronDown"/></a></div></header>
+ <${Section} id="milestone" title="A special milestone"><div className="max-w-2xl mx-auto space-y-4 text-lg leading-relaxed">
+ <div className="text-4xl" aria-hidden="true">🪔 🪷 🪔</div>
+ <p>Some moments in life are too precious to be expressed in words. Today, as our beloved granddaughter steps into a beautiful new chapter of her journey, we celebrate her grace, innocence, and blossoming traditions.</p>
+ <p>With hearts filled with happiness and gratitude, we invite you to join us in celebrating this memorable occasion and bless our little princess with your love and good wishes.</p></div><//>
+ <${Section} id="details" title="Ceremony details"><dl className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+ ${[['Flower2','Occasion','Half Saree Ceremony (Langa Voni)'],['Calendar','Date',C.date],['Clock','Time',C.time],['MapPin','Venue',C.venue+', '+C.address]].map(([i,l,v])=>html`
+ <div key=${l} className="card rounded-t-[40px] rounded-b-lg p-6"><dt className="flex justify-center items-center gap-2" style=${{color:'var(--soft)'}}><${Icon} n=${i}/>${l}</dt><dd className="head text-xl mt-2">${v}</dd></div>`)}</dl><div className="mt-8">${directions}</div><//>
+ <${Section} id="countdown" title="Counting down to the celebration" dark><${Countdown}/><//>
+ <${Section} id="invitation" title="With love and regards"><div className="card max-w-xl mx-auto p-8 rounded-t-full pt-20 text-lg leading-relaxed">
+ <p>Your presence is the most precious gift we could ask for.</p>
+ <p className="mt-4">Please join us with your family and shower your blessings and good wishes upon our beloved granddaughter as we celebrate this special milestone.</p>
+ <p className="mt-6">Thatha and Ammama</p><p className="name text-4xl" style=${{color:'var(--soft)'}}>${C.hosts}</p></div><//>
+ <${Section} id="gallery" title="Moments we treasure"><${Gallery}/><//>
+ <${Section} id="venue" title="Venue and directions"><p className="head text-2xl">${C.venue}</p><p className="max-w-md mx-auto my-3">${C.address}</p>
+ ${C.showMap&&html`<iframe title="Venue map" loading="lazy" className="w-full max-w-3xl h-80 mx-auto mb-5 rounded-xl border border-amber-500" src=${'https://www.google.com/maps?output=embed&q='+encodeURIComponent(C.venue+', '+C.address)}></iframe>`}${directions}<//>
+ <${Section} id="rsvp" title="Will you join us?"><${Rsvp}/><//>
+ <div className="zari"></div>
+ <footer className="silk px-5 pt-14 pb-24 text-center space-y-3"><p className="head text-2xl shine">With love, blessings, and happiness</p><p>We look forward to celebrating this beautiful occasion with you!</p><p className="name text-4xl text-amber-300">${C.family}</p>
+ <div className="flex flex-wrap justify-center gap-3 pt-3"><a className="btn" href=${wa('Namaste! I am contacting you about '+C.name+'’s Half Saree Ceremony.')} target="_blank" rel="noopener"><${Icon} n="MessageCircle"/>WhatsApp us</a><button className="btn" onClick=${share}><${Icon} n="Share2"/>Share invitation</button></div></footer>
+ <button className="btn fixed right-4 z-30 !px-4" style=${{bottom:'calc(72px + env(safe-area-inset-bottom,0px))'}} onClick=${toggle} aria-pressed=${on}><${Icon} n=${on?'Volume2':'VolumeX'}/>${on?'Mute':'Music'}</button>
+ </main>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body>
+</html>
